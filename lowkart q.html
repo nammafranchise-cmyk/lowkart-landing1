@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lowkart – Order any Amazon or Flipkart phone with a discount</title>
+<meta name="description" content="Paste an Amazon or Flipkart product link, pick how you want to pay, and order with Lowkart on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f8;--ink:#101828;--mute:#51606f;--line:#d5dbe1;--card:#fff;--brand:#b5121b;--brand-ink:#fff;--hi:#f5b82e;--pop:#e0242b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1419;--ink:#eef2f5;--mute:#9aa8b5;--line:#26323c;--card:#16202a;--brand:#ff6a6f;--brand-ink:#2a0508;--hi:#f5b82e;--pop:#ff4a50;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+nav a{margin-left:18px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;letter-spacing:-1.2px;font-weight:800;margin:44px 0 12px;max-width:16ch}
+.lead{color:var(--mute);max-width:56ch;margin:0 0 28px}
+.order{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:40px}
+label.f{display:block;font-weight:700;margin:0 0 6px}
+input[type=url],input[type=number]{width:100%;padding:13px 14px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px}
+input:focus-visible,button:focus-visible,a:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--hi);outline-offset:2px}
+.row{margin-bottom:20px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:var(--bg)}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.8px}
+.opt span{display:block;font-weight:700;margin-top:6px}
+.opt small{color:var(--mute)}
+.opt:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.est{background:var(--bg);border-radius:8px;padding:12px 14px;margin:0 0 20px;color:var(--mute);font-size:15px;min-height:48px}
+.est strong{color:var(--ink)}
+button{width:100%;padding:15px;font:800 17px Manrope,system-ui,sans-serif;background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;cursor:pointer}
+button:hover{filter:brightness(1.07)}
+.err{color:#c0362c;font-weight:600;margin:0 0 12px;min-height:1.4em}
+@media (prefers-color-scheme:dark){.err{color:#ff8a80}}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+section{padding:8px 0 36px}
+h2{font-size:26px;letter-spacing:-.5px;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:10px}
+.steps li::before{content:"Step " counter(s);display:block;font-weight:800;margin-bottom:4px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.pol{border:1px solid var(--line);background:var(--card);border-radius:12px;margin-bottom:10px}
+.pol summary{cursor:pointer;font-weight:800;padding:16px 18px;font-size:17px}
+.pol div{padding:0 18px 16px;color:var(--mute)}
+.pol div p{margin:0 0 10px}
+.pol ul{margin:0 0 10px;padding-left:20px}
+.pol li{margin-bottom:6px}
+.pol strong{color:var(--ink)}
+.biz{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;margin:0}
+.biz dt{font-weight:700}
+.biz dd{margin:0 0 8px;color:var(--mute)}
+
+.fr{display:inline-block;border-left:4px solid var(--hi);background:var(--card);padding:8px 14px;margin:0 0 24px;font-weight:700}
+
+header{background:#7a0a10;border-bottom:0}
+.logo{color:#fff;display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-.6px}
+nav a{color:#ffd9a0}nav a:hover{color:#fff}
+.hero{background:#7a0a10;color:#fff;padding:20px 0 96px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--hi);opacity:.95}
+.hero::after{content:"";position:absolute;right:150px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:var(--pop)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{color:#fff}
+.hero .lead{color:#ffe9c2}
+.hero{border-bottom:6px solid var(--hi)}
+.tag{color:var(--hi);font-weight:800;font-size:18px;letter-spacing:.2px;margin:26px 0 0}
+.tag + h1{margin-top:8px}
+.hero .fr{background:var(--hi);color:#2a0508;border:0;border-radius:999px;padding:8px 18px;margin:0}
+.order{margin-top:-64px;position:relative;z-index:2;box-shadow:0 18px 40px rgba(90,5,10,.28);border:0}
+.opt b{color:var(--brand)}
+.opt:has(input:checked){background:color-mix(in srgb,var(--brand) 10%,var(--card))}
+button{box-shadow:0 5px 0 var(--hi)}
+.steps li:nth-child(1){border-color:var(--pop)}.steps li:nth-child(2){border-color:var(--hi)}.steps li:nth-child(3){border-color:var(--brand)}.steps li:nth-child(4){border-color:#b8860b}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.rv blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pop);border-radius:12px;padding:16px}
+.rv cite{display:block;margin-top:10px;font-style:normal;font-weight:800}
+.rv-empty{background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:18px;color:var(--mute)}
+.wa{display:inline-flex;align-items:center;gap:10px;background:#18b57c;color:#04251d;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:999px}
+.wa svg{width:26px;height:26px}
+.wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:50%;background:#18b57c;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.wa-float svg{width:34px;height:34px}
+.tc{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--hi);border-radius:12px;padding:16px}
+.tc strong{display:block;font-size:17px;margin-bottom:6px}
+.tc p{margin:0;color:var(--mute)}
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.at{background:#fff4e0;color:#2a0508;border-radius:14px;padding:14px 8px 12px;text-align:center;font-weight:800;font-size:15px}
+.at svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+.warn{border-left:4px solid var(--hi);padding:10px 14px;background:var(--card);margin:0 0 14px;font-size:15px}
+@media (max-width:720px){.opts{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.biz{grid-template-columns:1fr}nav{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0242b"/><stop offset="1" stop-color="#5c070c"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#lg)" stroke="#f5b82e" stroke-width="2.5"/><rect x="15" y="8.5" width="18" height="31" rx="3.5" fill="none" stroke="#f5b82e" stroke-width="2.6"/><path d="M24 16v12M18.5 24l5.5 5.5 5.5-5.5" fill="none" stroke="#f5b82e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="35" r="1.5" fill="#f5b82e"/></svg><span>Lowkart</span></div>
+  <nav><a href="#how">How it works</a><a href="#trust">Why trust us</a><a href="#policy">Refund &amp; returns</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <p class="tag">Paste the link. See your saving. Order in minutes.</p>
+  <h1>Found a phone on Amazon or Flipkart? Order it here for less.</h1>
+  <p class="lead">Paste the product link, choose how you want to pay, and message us on WhatsApp. We confirm the final price in writing before you pay anything.</p>
+
+  <p class="fr">Franchise partners in 42 locations across Tamil Nadu and Kerala</p>
+</div></div>
+
+<main class="wrap">
+
+  <form class="order" id="f" novalidate>
+    <div class="row">
+      <label class="f" for="link">Product link</label>
+      <input type="url" id="link" placeholder="Paste the Amazon or Flipkart link here" autocomplete="off">
+    </div>
+    <div class="row">
+      <label class="f" for="price">Price shown on that page, in ₹</label>
+      <input type="number" id="price" inputmode="numeric" min="1" placeholder="e.g. 24999">
+    </div>
+    <div class="row">
+      <div class="f" style="font-weight:700;margin-bottom:6px">How do you want to pay?</div>
+      <div class="opts" role="radiogroup" aria-label="Payment option">
+        <label class="opt"><input type="radio" name="pay" value="full" checked><b data-s="full">Save ₹ –</b><span>Full advance</span><small data-d="full">Enter the price to see what you pay</small></label>
+        <label class="opt"><input type="radio" name="pay" value="half"><b data-s="half">Save ₹ –</b><span>Half advance</span><small data-d="half">Enter the price to see what you pay</small></label>
+        <label class="opt"><input type="radio" name="pay" value="cod"><b data-s="cod">Save ₹ –</b><span>Cash on delivery</span><small data-d="cod">Enter the price to see what you pay</small></label>
+      </div>
+    </div>
+    <p class="est" id="est" aria-live="polite">Enter the price to see your saving in rupees.</p>
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit">Send order on WhatsApp</button>
+    <p class="note">Discounts apply to the price on the product page when you send the request. The final price is confirmed by us on WhatsApp before you pay. Discounts can change if the seller changes the price or the product goes out of stock.</p>
+  </form>
+
+  <section id="range">
+    <h2>Phones and accessories</h2>
+    <div class="acc"><div class="at"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="19" y="6" width="26" height="52" rx="6" fill="#2a0508"/><rect x="22" y="12" width="20" height="38" rx="2" fill="#f5b82e"/><circle cx="32" cy="9" r="1.5" fill="#f5b82e"/><rect x="28" y="53" width="8" height="2" rx="1" fill="#f5b82e"/></svg>Smartphones</div><div class="at"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="22" r="9" fill="#b5121b"/><rect x="19" y="28" width="6" height="22" rx="3" fill="#b5121b"/><circle cx="42" cy="22" r="9" fill="#2a0508"/><rect x="39" y="28" width="6" height="22" rx="3" fill="#2a0508"/><circle cx="22" cy="22" r="3.5" fill="#f5b82e"/><circle cx="42" cy="22" r="3.5" fill="#f5b82e"/></svg>Earbuds</div><div class="at"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="21" y="22" width="22" height="26" rx="5" fill="#b5121b"/><rect x="26" y="10" width="4" height="12" fill="#f5b82e"/><rect x="34" y="10" width="4" height="12" fill="#f5b82e"/><path d="M32 48v4q0 6 8 6" fill="none" stroke="#2a0508" stroke-width="3" stroke-linecap="round"/><rect x="28" y="30" width="8" height="3" rx="1.5" fill="#f5b82e"/></svg>Chargers</div><div class="at"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="20" width="40" height="28" rx="6" fill="#2a0508"/><rect x="24" y="14" width="16" height="6" rx="2" fill="#f5b82e"/><circle cx="22" cy="34" r="2.5" fill="#f5b82e"/><circle cx="30" cy="34" r="2.5" fill="#f5b82e"/><circle cx="38" cy="34" r="2.5" fill="#f5b82e"/><circle cx="46" cy="34" r="2.5" fill="#777"/></svg>Power banks</div><div class="at"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="6" width="30" height="52" rx="8" fill="#b5121b"/><rect x="21" y="10" width="13" height="13" rx="4" fill="#2a0508"/><circle cx="27.5" cy="16.5" r="3" fill="#f5b82e"/></svg>Cases</div><div class="at"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="25" y="4" width="14" height="16" rx="3" fill="#b5121b"/><rect x="25" y="44" width="14" height="16" rx="3" fill="#b5121b"/><rect x="20" y="16" width="24" height="32" rx="7" fill="#2a0508"/><rect x="24" y="21" width="16" height="22" rx="4" fill="#f5b82e"/></svg>Smartwatches</div></div>
+    <p class="note">Illustrations only. Paste the link of the exact model you want and we will confirm availability on WhatsApp.</p>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><p>Paste the product link and choose a payment option.</p></li>
+      <li><p>WhatsApp opens with your request already written. Send it.</p></li>
+      <li><p>We reply with the final price, the payment details and the delivery time.</p></li>
+      <li><p>We place the order and share the order ID and tracking details.</p></li>
+    </ol>
+  </section>
+
+  <section id="policy">
+    <h2>Refund, return and cancellation policy</h2>
+    <div class="warn"><strong>Stay safe:</strong> we will never ask for your OTP, card PIN, UPI PIN or password. Pay only to the account details we send in our official WhatsApp chat on this page or from supportlowkart@gmail.com, and ask for a payment receipt every time.</div>
+
+    <details class="pol" open><summary>1. Cancel before we place your order</summary><div>
+      <p>If you cancel before we have bought the product, you get a <strong>full refund</strong> of any advance you paid.</p>
+      <ul><li>Refund is sent within <strong>3 working days</strong> to the same account you paid from.</li><li>Message us on WhatsApp with your order reference to cancel.</li></ul>
+    </div></details>
+
+    <details class="pol"><summary>2. Cancel after we place your order</summary><div>
+      <p>Once the order is placed with the seller, cancellation depends on the seller's own rules.</p>
+      <ul><li>If the order has not shipped, we cancel it for you and refund your advance within <strong>7 working days</strong> of the seller's refund reaching us.</li><li>If it has shipped, you can refuse delivery or return it under the return rules below.</li></ul>
+    </div></details>
+
+    <details class="pol"><summary>3. Return, replacement and defective products</summary><div>
+      <p>Returns follow the return window shown on the original Amazon or Flipkart product page. That window starts on the delivery date.</p>
+      <ul>
+        <li><strong>Wrong, damaged or defective item:</strong> tell us within <strong>48 hours of delivery</strong> with clear photos and an unboxing video. We raise a replacement or refund with the seller.</li>
+        <li><strong>Phones that are not returnable on the seller's page:</strong> these cannot be returned unless they arrive defective or different from the listing.</li>
+        <li><strong>Return condition:</strong> unused, with box, charger, accessories and invoice. Opened or damaged-by-user items may be rejected.</li>
+        <li><strong>Change of mind:</strong> only possible if the seller's page allows it for that product.</li>
+      </ul>
+    </div></details>
+
+    <details class="pol"><summary>4. How and when you get your refund</summary><div>
+      <ul>
+        <li>Refunds go back to the <strong>original payment method or the account you paid from</strong>.</li>
+        <li>After a return is picked up and accepted by the seller, we refund you within <strong>7 working days</strong> of receiving the seller's refund.</li>
+        <li>If we cannot deliver the product because of our error or a stock-out, you get a <strong>full refund of everything you paid</strong>, including the advance.</li>
+      </ul>
+    </div></details>
+
+    <details class="pol"><summary>5. Prices and discounts</summary><div>
+      <ul>
+        <li>Your discount is shown in rupees on this page, worked out on the price shown on the product page when you send the request.</li>
+        <li>We confirm the final price in writing on WhatsApp. You pay only after you agree to it.</li>
+        <li>If you return a product and the discount was given, the refund is the amount you actually paid.</li>
+      </ul>
+    </div></details>
+
+    <details class="pol"><summary>6. Warranty and brand support</summary><div>
+      <p>Phones come with the manufacturer's warranty as stated on the product page. Warranty service is handled by the brand's authorised service centres, and we help you with the invoice and paperwork.</p>
+    </div></details>
+  </section>
+
+  <section id="franchise">
+    <h2>Our franchise network</h2>
+    <p style="color:var(--mute);max-width:60ch">Lowkart has franchise partners in 42 locations across Tamil Nadu and Kerala.</p>
+  </section>
+
+  <section id="trust">
+    <h2>Why trust us</h2>
+    <div class="rv">
+      <div class="tc"><strong>Brand new and sealed only</strong><p>We only handle brand new, sealed products. We do not sell used, refurbished or open-box items.</p></div>
+      <div class="tc"><strong>A permanent office</strong><p>Our office is a permanent address: 4/12, 2nd Cross Street, near Jones Breeze Apartment, Sithalapakkam, Chennai 600106.</p></div>
+      <div class="tc"><strong>Ask us before you pay</strong><p>If you have any trust issue or doubt, contact us on WhatsApp or at supportlowkart@gmail.com and we will clear it before you pay anything.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact us</h2>
+    <dl class="biz">
+      <div><dt>Business name</dt><dd>Lowkart</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:supportlowkart@gmail.com">supportlowkart@gmail.com</a></dd></div>
+      <div><dt>Registered office</dt><dd>4/12, 2nd Cross Street, near Jones Breeze Apartment, Sithalapakkam, Chennai 600106</dd></div>
+      <div><dt>Support hours</dt><dd>Mon–Sat, 10 am – 7 pm</dd></div>
+    </dl>
+    <p><a class="wa" id="wa2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#18b57c"/><path d="M16 6.5a9.5 9.5 0 0 0-8.2 14.3L6.5 25.5l4.8-1.3A9.5 9.5 0 1 0 16 6.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.4 11.4c.2 3 3.2 6 6.2 6.2l1.4-1.4-1.9-1.3-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1.3-1.9z" fill="#fff"/></svg>Chat with us on WhatsApp</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Lowkart is an independent reseller and is not owned by, or affiliated with, Amazon or Flipkart. Product names belong to their respective owners. © <span id="y"></span> Lowkart.
+</div></footer>
+<a class="wa-float" id="wa1" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#18b57c"/><path d="M16 6.5a9.5 9.5 0 0 0-8.2 14.3L6.5 25.5l4.8-1.3A9.5 9.5 0 1 0 16 6.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.4 11.4c.2 3 3.2 6 6.2 6.2l1.4-1.4-1.9-1.3-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1.3-1.9z" fill="#fff"/></svg></a>
+
+<script>
+(function(){
+  var NUM="917845156784";
+  var RATES={full:{p:15,n:"Full advance"},half:{p:10,n:"Half advance"},cod:{p:2,n:"Cash on delivery"}};
+  var f=document.getElementById("f"),link=document.getElementById("link"),price=document.getElementById("price"),est=document.getElementById("est"),err=document.getElementById("err");
+  document.getElementById("y").textContent=new Date().getFullYear();
+  var hi="https://wa.me/"+NUM+"?text="+encodeURIComponent("Hi Lowkart, I have a question.");
+  document.getElementById("wa1").href=hi;document.getElementById("wa2").href=hi;
+
+  function mode(){return f.querySelector("input[name=pay]:checked").value}
+  function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+  function calc(p,k){
+    var off=p*RATES[k].p/100,net=p-off;
+    return {off:off,net:net};
+  }
+  function update(){
+    var p=parseFloat(price.value),k=mode(),keys=["full","half","cod"];
+    keys.forEach(function(x){
+      var b=f.querySelector("[data-s="+x+"]"),d=f.querySelector("[data-d="+x+"]");
+      if(!p||p<=0){b.textContent="Save ₹ –";d.textContent="Enter the price to see what you pay";return}
+      var c=calc(p,x);
+      b.textContent="Save "+inr(c.off);
+      if(x==="full")d.textContent="Pay "+inr(c.net)+" now";
+      else if(x==="half")d.textContent="Pay "+inr(c.net/2)+" now and "+inr(c.net/2)+" on delivery";
+      else d.textContent="Pay "+inr(c.net)+" on delivery";
+    });
+    if(!p||p<=0){est.textContent="Enter the price to see your saving in rupees.";return}
+    var c2=calc(p,k);
+    est.innerHTML="You pay <strong>"+inr(c2.net)+"</strong> in total and save <strong>"+inr(c2.off)+"</strong>. The final price is confirmed on WhatsApp.";
+  }
+  function valid(u){
+    try{var h=new URL(u).hostname.toLowerCase()}catch(e){return false}
+    return /(^|\.)(amazon\.in|amzn\.in|amzn\.to|a\.co|flipkart\.com|fkrt\.it|fkrt\.cc|dl\.flipkart\.com)$/.test(h);
+  }
+  f.addEventListener("change",update);price.addEventListener("input",update);
+  f.addEventListener("submit",function(e){
+    e.preventDefault();err.textContent="";
+    var u=link.value.trim();
+    if(!u){err.textContent="Paste the Amazon or Flipkart product link first.";link.focus();return}
+    if(!valid(u)){err.textContent="This does not look like an Amazon or Flipkart link. Please copy the link from the product page.";link.focus();return}
+    var r=RATES[mode()],p=parseFloat(price.value);
+    if(!(p>0)){err.textContent="Enter the price shown on the product page.";price.focus();return}
+    var c=calc(p,mode());
+    var msg="Hi Lowkart, I want to order this product:\n"+u+"\n\nPayment option: "+r.n;
+    msg+="\nPrice on page: "+inr(p)+"\nYou save: "+inr(c.off)+"\nYou pay in total: "+inr(c.net);
+    msg+="\n\nPlease confirm the final price and next steps.";
+    window.open("https://wa.me/"+NUM+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  });
+  update();
+})();
+</script>
+</body>
+</html>
